@@ -1,10 +1,14 @@
 {
   "schema": 1,
-  "version": "december-atelier-0.3.0",
-  "label": "冬日绣笺 · 拼贴版 V0.3",
-  "theme": "themes/december-atelier-0.3.0.json",
-  "scripts": "scripts/december-atelier-0.3.0.json",
+  "version": "december-atelier-0.4.0",
+  "label": "冬日绣笺 · Noël 贺卡 V0.4",
+  "theme": "themes/december-atelier-0.4.0.json",
+  "scripts": "scripts/december-atelier-0.4.0.json",
   "history": [
+    {
+      "version": "december-atelier-0.3.0",
+      "label": "冬日绣笺 · 拼贴版 V0.3"
+    },
     {
       "version": "december-atelier-0.2.0",
       "label": "冬日绣笺 · 手账排版 V0.2"
