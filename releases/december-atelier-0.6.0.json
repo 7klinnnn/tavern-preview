@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "version": "december-atelier-0.6.0",
+  "label": "冬日绣笺 · 樱桃情书 V0.6",
+  "theme": "themes/december-atelier-0.6.0.json",
+  "scripts": "scripts/december-atelier-0.6.0.json"
+}
