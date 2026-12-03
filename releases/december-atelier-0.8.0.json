@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "version": "december-atelier-0.8.0",
+  "label": "冬日绣笺 · 稳定布局基准 V0.8",
+  "theme": "themes/december-atelier-0.8.0.json",
+  "scripts": "scripts/december-atelier-0.8.0.json"
+}
