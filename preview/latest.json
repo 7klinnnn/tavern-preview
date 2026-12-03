@@ -1,10 +1,14 @@
 {
   "schema": 1,
-  "version": "qa-2",
-  "label": "发布验收二",
-  "theme": "themes/qa-2.json",
-  "scripts": "scripts/qa-2.json",
+  "version": "december-atelier-0.1.0",
+  "label": "冬日绣笺 · 三套刺绣主题 V0.1",
+  "theme": "themes/december-atelier-0.1.0.json",
+  "scripts": "scripts/december-atelier-0.1.0.json",
   "history": [
+    {
+      "version": "qa-2",
+      "label": "发布验收二"
+    },
     {
       "version": "qa-1",
       "label": "发布验收一"
