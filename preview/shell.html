@@ -7153,7 +7153,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden} :root{--sheldWidth:10
 .fa-download::before{content:"↓"}
 .fa-upload::before{content:"↑"}
 .fa-circle-info::before{content:"ⓘ"}
-#movingDivs,#character_context_menu,#options,#dialogue_del_mes{display:none} #options.preview-open{display:flex!important} #templates,.template_element{display:none!important} #chat>.mes{display:flex} @media(max-width:600px){#user-settings-block-content{flex-direction:column!important} #user-settings-block-content>*{width:100%!important;min-width:0!important}}</style><style id="preview-custom-css"></style></head><body class="no-blur">
+#movingDivs,#character_context_menu,#options,#dialogue_del_mes{display:none} #options.preview-open{display:flex!important;position:fixed;inset-inline-start:8px;bottom:calc(var(--bottomFormBlockSize) + env(safe-area-inset-bottom, 0px) + 8px);max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--topBarBlockSize) - var(--bottomFormBlockSize) - 16px);overflow:auto} #templates,.template_element{display:none!important} #chat>.mes{display:flex} @media(max-width:600px){#user-settings-block-content{flex-direction:column!important} #user-settings-block-content>*{width:100%!important;min-width:0!important}}</style><style id="preview-custom-css"></style></head><body class="no-blur">
 
 <div id="bg1"></div>
 <div class="hidden" id="character_context_menu">
