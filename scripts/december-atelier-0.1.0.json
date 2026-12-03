@@ -1,0 +1,9 @@
+{
+  "scripts": [
+    {
+      "name": "December Atelier · 三套冬日主题切换 V0.1.0",
+      "enabled": true,
+      "content": "(()=>{const d=document,root=d.documentElement,key='december-atelier-edition-v1',choices=[['coquette','缎带圣诞','୨୧','#f0d5df'],['snow','初雪日记','❄','#dceaf7'],['love','冬日情书','♡','#f0ded3']];let saved='coquette';try{saved=localStorage.getItem(key)||saved}catch{};if(!choices.some(x=>x[0]===saved))saved='coquette';function init(){const form=d.querySelector('#send_form');if(!form)return;let bar=d.getElementById('da-theme-picker');if(!bar){bar=d.createElement('div');bar.id='da-theme-picker';const title=d.createElement('span');title.className='da-title';title.textContent='December atelier · 冬日绣笺';bar.append(title);for(const [id,name,glyph,color] of choices){const b=d.createElement('button');b.type='button';b.dataset.edition=id;b.title=name;b.setAttribute('aria-label',name);b.textContent=glyph;b.style.background=color;b.addEventListener('click',()=>apply(id));bar.append(b)}form.prepend(bar)}function apply(id){root.dataset.december=id;bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.edition===id)));try{localStorage.setItem(key,id)}catch{}}apply(saved)}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init()})();"
+    }
+  ]
+}
