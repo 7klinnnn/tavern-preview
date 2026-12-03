@@ -1,0 +1,1 @@
+{"scripts":[{"name":"验收脚本二","enabled":true,"content":"const note = document.createElement('small'); note.id = 'qa-note'; note.textContent = '发布验收二 · 点此测试脚本交互'; note.style.cursor = 'pointer'; note.addEventListener('click', () => { note.textContent = '发布验收二 · 点击生效'; }); document.querySelector('#chat .mes:last-child .mes_text').prepend(note);"}]}

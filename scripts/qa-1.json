@@ -1,0 +1,1 @@
+{"name":"验收脚本一","enabled":true,"content":"const note = document.createElement('small'); note.id = 'qa-note'; note.textContent = '发布验收一 · 脚本已运行'; document.querySelector('#chat .mes:last-child .mes_text').prepend(note);"}

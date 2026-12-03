@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "version": "qa-1",
+  "label": "发布验收一",
+  "theme": "themes/qa-1.json",
+  "scripts": "scripts/qa-1.json",
+  "history": [
+    {"version": "original", "label": "原版示例"}
+  ]
+}
