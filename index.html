@@ -10,11 +10,25 @@
     iframe { display: block; width: 100%; height: 100%; border: 0; }
     [hidden] { display: none; }
     #loading { margin: 0; padding: 1rem; font: 1rem system-ui; }
+    #import-dialog { width: min(calc(100% - 3rem), 28rem); box-sizing: border-box;
+      border: 1px solid #49494f; border-radius: .6rem; background: #222228;
+      color: #fff; font: 1rem system-ui; }
+    #import-dialog::backdrop { background: #0009; }
+    #import-dialog input { max-width: 100%; }
+    #import-dialog h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+    #import-dialog form { margin-top: 1rem; }
+    #import-dialog button { min-height: 36px; }
   </style>
   <script type="module" src="preview/host.js"></script>
 </head>
 <body>
   <p id="loading" role="status">正在打开仿真酒馆…</p>
   <iframe title="SillyTavern 视觉测试环境" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+  <dialog id="import-dialog" aria-labelledby="import-heading">
+    <h2 id="import-heading"></h2>
+    <input id="import-file" type="file" accept=".json,application/json" aria-labelledby="import-heading">
+    <p id="import-error" role="alert" hidden></p>
+    <form method="dialog"><button type="submit">取消</button></form>
+  </dialog>
 </body>
 </html>

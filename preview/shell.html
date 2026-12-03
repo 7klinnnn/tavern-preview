@@ -12073,7 +12073,7 @@ If enabled, Context templates will be automatically selected based on selected I
 </div>
 <div class="preview-import-row"><label for="preview-version">美化版本</label>
 <select class="text_pole" id="preview-version"><option value="latest">跟随最新发布</option><option value="original">清除美化并恢复原版</option></select>
-<small id="preview-sync-status" role="status"></small></div><input accept=".json,application/json" hidden="" id="preview-theme-file" type="file"/><input accept=".json,application/json" hidden="" id="preview-script-file" type="file"/></div>
+<small id="preview-sync-status" role="status"></small></div></div>
 <div class="flex-container flexFlowColumn flexNoGap" name="themeElements">
 <!-- <h4><span data-i18n="UI Colors">Theme Settings</span></h4> -->
 <div class="flex-container flexFlowColumn" name="AvatarAndChatDisplay">
@@ -16021,9 +16021,6 @@ async function runScripts(j){scriptList=normalizeScript(j);note('preview-script-
 window.addEventListener('error',e=>{if(scriptList.length)note('preview-script-status','脚本运行提示：'+e.message)});
 window.addEventListener('unhandledrejection',e=>{if(scriptList.length)note('preview-script-status','脚本运行提示：'+String(e.reason?.message||e.reason))});
 const send=(type,payload={})=>window.parent.postMessage({channel:'tavern-preview',type,...payload},'*');
-async function importFile(el,kind){let f=el.files[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('文件超过 12 MB');let j=JSON.parse(await f.text());if(kind==='theme'){applyTheme(j);send('save-theme',{theme:j})}else{normalizeScript(j);send('save-script',{scripts:j})}}catch(e){note(kind==='theme'?'preview-theme-name':'preview-script-status','导入失败：'+e.message)}finally{el.value=''}}
-$('#preview-theme-file').onchange=e=>importFile(e.target,'theme');$('#preview-script-file').onchange=e=>importFile(e.target,'script');
-
 function renderVersion(data) {
     const selector = $('#preview-version');
     const options = [
@@ -16070,7 +16067,7 @@ document.addEventListener('click', event => {
     const button = target.closest('[data-preview-import]');
     if (button) {
         event.preventDefault();
-        $('#preview-' + button.dataset.previewImport + '-file').click();
+        send('open-import', { kind: button.dataset.previewImport === 'theme' ? 'theme' : 'scripts' });
         return;
     }
     if (target.closest('[data-preview-close]')) return close();

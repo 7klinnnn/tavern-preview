@@ -1,6 +1,10 @@
 const base = new URL('../', import.meta.url);
 const frame = document.querySelector('iframe');
 const loading = document.querySelector('#loading');
+const importDialog = document.querySelector('#import-dialog');
+const importInput = document.querySelector('#import-file');
+const importError = document.querySelector('#import-error');
+let importKind;
 const storageKey = 'tavern-preview-selection-v2';
 const revision = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
 const blank = { theme: null, scripts: null };
@@ -171,25 +175,45 @@ window.addEventListener('message', event => {
             catalog.some(entry => 'release:' + entry.version === data.selection)) {
             void select(data.selection);
         }
-    } else if (['save-theme', 'save-script', 'clear-script'].includes(data.type)) {
-        try {
-            const next = { ...applied };
-            if (data.type === 'save-theme') {
-                validateTheme(data.theme);
-                next.theme = data.theme;
-            } else {
-                if (data.type === 'save-script') validateScripts(data.scripts);
-                next.scripts = data.type === 'clear-script' ? null : data.scripts;
-            }
-            ++requestNumber;
-            state.selection = 'local';
-            state.local = applied = next;
-            status = '本机导入' + save();
-            boot();
-        } catch (error) {
-            status = '导入失败 · ' + error.message;
-            reply('status');
-        }
+    } else if (data.type === 'open-import' && ['theme', 'scripts'].includes(data.kind)) {
+        if (importDialog.open) return;
+        importKind = data.kind;
+        document.querySelector('#import-heading').textContent =
+            importKind === 'theme' ? '导入主题 JSON' : '导入脚本 JSON';
+        importInput.value = '';
+        importError.hidden = true;
+        importDialog.showModal();
+    } else if (data.type === 'clear-script') {
+        applyLocal({ ...applied, scripts: null });
+    }
+});
+
+function applyLocal(next) {
+    ++requestNumber;
+    state.selection = 'local';
+    state.local = applied = next;
+    status = '本机导入' + save();
+    boot();
+}
+
+importInput.addEventListener('change', async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    const kind = importKind;
+    importError.hidden = true;
+    try {
+        if (file.size > 12 * 1024 * 1024) throw new Error('文件超过 12 MB');
+        const value = JSON.parse(await file.text());
+        if (kind === 'theme') validateTheme(value);
+        else validateScripts(value);
+        if (!importDialog.open || importInput.files?.[0] !== file) return;
+        importDialog.close();
+        applyLocal({ ...applied, [kind]: value });
+    } catch (error) {
+        if (!importDialog.open || importInput.files?.[0] !== file) return;
+        importError.textContent = '导入失败 · ' + error.message;
+        importError.hidden = false;
+        importInput.value = '';
     }
 });
 
