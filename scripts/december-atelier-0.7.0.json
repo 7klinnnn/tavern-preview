@@ -1,0 +1,9 @@
+{
+  "scripts": [
+    {
+      "name": "冬日绣笺 · 织签切换 V0.7.0",
+      "enabled": true,
+      "content": "(()=>{const d=document,r=d.documentElement,k='december-atelier-edition-v1',choices=[['coquette','缎带','缎带圣诞'],['snow','初雪','初雪日记'],['love','情书','冬日情书']];let edition='coquette';try{edition=localStorage.getItem(k)||edition}catch{}if(!choices.some(x=>x[0]===edition))edition='coquette';function init(){const f=d.querySelector('#send_form');if(!f)return;let b=d.getElementById('da-theme-picker');if(b)b.remove();b=d.createElement('div');b.id='da-theme-picker';const t=d.createElement('span');t.className='da-title';t.textContent='Noël / 冬日绣笺';b.append(t);function apply(id){r.dataset.december=id;t.textContent=({coquette:'Noël / 冬日绣笺',snow:'First snow / 初雪',love:'Love, always / 情书'})[id];b.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.edition===id)));try{localStorage.setItem(k,id)}catch{}}for(const [id,label,title] of choices){const x=d.createElement('button');x.type='button';x.dataset.edition=id;x.title=title;x.setAttribute('aria-label',title);x.textContent=label;x.addEventListener('click',()=>apply(id));b.append(x)}const version=d.createElement('small');version.className='da-version';version.textContent='0.7';b.append(version);f.prepend(b);apply(edition)}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init()})();"
+    }
+  ]
+}
