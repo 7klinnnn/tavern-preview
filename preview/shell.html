@@ -7153,7 +7153,18 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden} :root{--sheldWidth:10
 .fa-download::before{content:"↓"}
 .fa-upload::before{content:"↑"}
 .fa-circle-info::before{content:"ⓘ"}
-#movingDivs,#character_context_menu,#options,#dialogue_del_mes{display:none} #options.preview-open{display:flex!important;position:fixed;inset-inline-start:8px;bottom:calc(var(--bottomFormBlockSize) + env(safe-area-inset-bottom, 0px) + 8px);max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--topBarBlockSize) - var(--bottomFormBlockSize) - 16px);overflow:auto} #templates,.template_element{display:none!important} #chat>.mes{display:flex} @media(max-width:600px){#user-settings-block-content{flex-direction:column!important} #user-settings-block-content>*{width:100%!important;min-width:0!important}}</style><style id="preview-custom-css"></style></head><body class="no-blur">
+#movingDivs,#character_context_menu,#options,#dialogue_del_mes{display:none} #options.preview-open{display:flex!important;position:fixed;inset-inline-start:8px;bottom:calc(var(--bottomFormBlockSize) + env(safe-area-inset-bottom, 0px) + 8px);max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--topBarBlockSize) - var(--bottomFormBlockSize) - 16px);overflow:auto} #templates,.template_element{display:none!important} #chat>.mes{display:flex} @media(max-width:600px){#user-settings-block-content{flex-direction:column!important} #user-settings-block-content>*{width:100%!important;min-width:0!important}}</style><style id="preview-custom-css"></style><style id="preview-shell-navigation-fix">
+:root{--topBarBlockSize:52px!important}
+#top-bar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:52px!important;display:block!important;z-index:3004!important;pointer-events:none!important}
+#top-settings-holder{position:fixed!important;inset:0 0 auto 0!important;margin:0!important;width:100%!important;height:52px!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:stretch!important;justify-content:space-evenly!important;z-index:4005!important;background:var(--SmartThemeBlurTintColor,#26262b)!important;border-bottom:1px solid var(--SmartThemeBorderColor,#9995)!important;overflow:visible!important;pointer-events:auto!important}
+#top-settings-holder>.drawer{display:flex!important;flex:1 1 0!important;width:0!important;min-width:0!important;height:100%!important;align-items:stretch!important;justify-content:center!important;position:static!important;visibility:visible!important;opacity:1!important}
+#top-settings-holder>.drawer>.drawer-toggle{display:flex!important;flex-direction:column!important;gap:3px!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;height:100%!important;padding:3px 0!important;cursor:pointer!important;visibility:visible!important;opacity:1!important;color:var(--SmartThemeBodyColor,#fff)!important}
+#top-settings-holder>.drawer>.drawer-toggle::after{content:attr(data-preview-label);display:block!important;font:9px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif!important;white-space:nowrap!important;color:inherit!important;opacity:.88!important}
+#top-settings-holder>.drawer>.drawer-toggle>.drawer-icon{display:block!important;font:19px/1 Arial,sans-serif!important;width:24px!important;height:22px!important;text-align:center!important;visibility:visible!important;opacity:1!important;color:inherit!important}
+#top-settings-holder>.drawer>.drawer-toggle>.drawer-icon::before{content:attr(data-preview-icon)!important;font:inherit!important;display:inline-block!important;color:inherit!important}
+#top-settings-holder>.drawer>.drawer-content.openDrawer{top:52px!important;bottom:auto!important;max-height:calc(100dvh - 52px - 8px)!important;margin:0!important;z-index:4100!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#sheld{position:absolute!important;top:52px!important;bottom:0!important;height:calc(100% - 52px)!important;max-height:calc(100% - 52px)!important;z-index:30!important}
+</style></head><body class="no-blur">
 
 <div id="bg1"></div>
 <div class="hidden" id="character_context_menu">
@@ -7171,7 +7182,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden} :root{--sheldWidth:10
 <div id="top-settings-holder">
 <!-- background selection menu -->
 <div class="drawer" data-preview-drawer="0" id="ai-config-button">
-<div aria-label="生成设置" class="drawer-toggle drawer-header" role="button" tabindex="0">
+<div aria-label="生成设置" class="drawer-toggle drawer-header" data-preview-label="生成" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-sliders fa-fw closedIcon" data-i18n="[title]AI Response Configuration" data-preview-icon="☷" id="leftNavDrawerIcon" title="生成设置"></div>
 </div>
 <div class="drawer-content fillLeft closedDrawer" id="left-nav-panel"><div class="preview-panel-heading">生成设置<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -9430,7 +9441,7 @@ Reducing reasoning effort can result in faster responses and fewer tokens used o
 </div>
 </div>
 <div class="drawer" data-preview-drawer="1" id="sys-settings-button">
-<div aria-label="API 连接" class="drawer-toggle drawer-header" role="button" tabindex="0">
+<div aria-label="API 连接" class="drawer-toggle drawer-header" data-preview-label="API" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-plug-circle-exclamation fa-fw closedIcon" data-i18n="[title]API Connections;[no_connection_text]api_no_connection" data-preview-icon="⌁" id="API-status-top" no_connection_text="No connection..." title="API 连接"></div>
 </div>
 <div class="drawer-content closedDrawer" id="rm_api_block"><div class="preview-panel-heading">API 连接<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -11223,7 +11234,7 @@ Reducing reasoning effort can result in faster responses and fewer tokens used o
 </div>
 </div>
 <div class="drawer" data-preview-drawer="2" id="advanced-formatting-button">
-<div aria-label="高级格式化" class="drawer-toggle" role="button" tabindex="0">
+<div aria-label="高级格式化" class="drawer-toggle" data-preview-label="格式" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-font fa-fw closedIcon" data-i18n="[title]AI Response Formatting" data-preview-icon="A" title="高级格式化"></div>
 </div>
 <div class="drawer-content closedDrawer" id="AdvancedFormatting"><div class="preview-panel-heading">高级格式化<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -11797,7 +11808,7 @@ If enabled, Context templates will be automatically selected based on selected I
 </div>
 </div>
 <div class="drawer" data-preview-drawer="3" id="WI-SP-button">
-<div aria-label="世界书" class="drawer-toggle drawer-header" role="button" tabindex="0">
+<div aria-label="世界书" class="drawer-toggle drawer-header" data-preview-label="世界书" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-book-atlas fa-fw closedIcon" data-i18n="[title]World Info" data-preview-icon="▤" id="WIDrawerIcon" title="世界书"></div>
 </div>
 <div class="drawer-content closedDrawer" id="WorldInfo"><div class="preview-panel-heading">世界书<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -12000,7 +12011,7 @@ If enabled, Context templates will be automatically selected based on selected I
 </div>
 </div>
 <div class="drawer" data-preview-drawer="4" id="user-settings-button">
-<div aria-label="用户设置" class="drawer-toggle" role="button" tabindex="0">
+<div aria-label="用户设置" class="drawer-toggle" data-preview-label="设置" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-user-cog fa-fw closedIcon" data-i18n="[title]User Settings" data-preview-icon="⚙" title="用户设置"></div>
 </div>
 <div class="drawer-content closedDrawer" id="user-settings-block"><div class="preview-panel-heading">用户设置<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -12770,7 +12781,7 @@ e.g. "{{newline}}" remains as literal string "{{newline}}"
 </div>
 </div>
 <div class="drawer" data-preview-drawer="5" id="backgrounds-button">
-<div aria-label="背景" class="drawer-toggle drawer-header" data-i18n="[title]Change Background Image" id="backgrounds-drawer-toggle" role="button" tabindex="0" title="Change Background Image">
+<div aria-label="背景" class="drawer-toggle drawer-header" data-i18n="[title]Change Background Image" id="backgrounds-drawer-toggle" data-preview-label="背景" role="button" tabindex="0" title="Change Background Image">
 <div class="drawer-icon fa-solid fa-panorama fa-fw closedIcon" data-preview-icon="▧" title="背景"></div>
 </div>
 <div class="drawer-content closedDrawer bg-drawer-layout" id="Backgrounds"><div class="preview-panel-heading">背景<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -12867,7 +12878,7 @@ e.g. "{{newline}}" remains as literal string "{{newline}}"
 </div>
 </div>
 <div class="drawer" data-preview-drawer="6" id="extensions-settings-button">
-<div aria-label="扩展" class="drawer-toggle" role="button" tabindex="0">
+<div aria-label="扩展" class="drawer-toggle" data-preview-label="扩展" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-cubes fa-fw closedIcon" data-i18n="[title]Extensions" data-preview-icon="▦" title="扩展"></div>
 </div>
 <div class="drawer-content closedDrawer" id="rm_extensions_block"><div class="preview-panel-heading">扩展<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div><section class="inline-drawer" id="preview-helper-panel"><div class="inline-drawer-toggle inline-drawer-header"><strong>酒馆助手 / Tavern Helper</strong><span>⌄</span></div><div class="inline-drawer-content" style="display:block"><div class="preview-import-row"><button class="menu_button" data-preview-import="script" type="button">导入脚本 JSON</button><button class="menu_button" id="preview-clear-script" type="button">停用脚本</button></div><div id="preview-script-name">未导入脚本</div><small id="preview-script-status">仅预览脚本 UI，不连接真实酒馆。</small></div></section>
@@ -12950,7 +12961,7 @@ e.g. "{{newline}}" remains as literal string "{{newline}}"
 </div>
 </div>
 <div class="drawer" data-preview-drawer="7" id="persona-management-button">
-<div aria-label="用户身份" class="drawer-toggle" role="button" tabindex="0">
+<div aria-label="用户身份" class="drawer-toggle" data-preview-label="身份" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-face-smile fa-fw closedIcon" data-i18n="[title]Persona Management" data-preview-icon="☺" title="用户身份"></div>
 </div>
 <div class="drawer-content closedDrawer" id="PersonaManagement"><div class="preview-panel-heading">用户身份<button aria-label="关闭" class="preview-close" data-preview-close="1" type="button">×</button></div>
@@ -13114,7 +13125,7 @@ Shift/Alt-click or long-press to open 'Link to Persona Lorebook' popup"></div>
 </div>
 </div>
 <div class="drawer" data-preview-drawer="8" id="rightNavHolder">
-<div aria-label="角色管理" class="drawer-toggle drawer-header" id="unimportantYes" role="button" tabindex="0">
+<div aria-label="角色管理" class="drawer-toggle drawer-header" id="unimportantYes" data-preview-label="角色" role="button" tabindex="0">
 <div class="drawer-icon fa-solid fa-address-card fa-fw closedIcon" data-i18n="[title]Character Management" data-preview-icon="▣" id="rightNavDrawerIcon" title="角色管理">
 </div>
 </div>
