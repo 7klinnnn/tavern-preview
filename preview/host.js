@@ -218,12 +218,13 @@ importInput.addEventListener('change', async () => {
 });
 
 try {
-    const [shellResponse, cssResponse] = await Promise.all([
+    const [shellResponse, cssResponse, fontResponse] = await Promise.all([
         read(new URL('preview/shell.html', base), crypto.randomUUID()),
         read(new URL('preview/native-ui.css', base), crypto.randomUUID()),
+        read(new URL('preview/native-fonts.css', base), crypto.randomUUID()),
     ]);
-    const [shellText, nativeCss] = await Promise.all([shellResponse.text(), cssResponse.text()]);
-    source = shellText.replace('<style id="preview-custom-css">', () => '<style id="preview-native-ui">' + nativeCss + '</style><style id="preview-custom-css">');
+    const [shellText, nativeCss, nativeFonts] = await Promise.all([shellResponse.text(), cssResponse.text(), fontResponse.text()]);
+    source = shellText.replace('<style id="preview-custom-css">', () => '<style id="preview-native-ui">' + nativeCss + '</style><style id="preview-native-fonts">' + nativeFonts + '</style><style id="preview-custom-css">');
     await select(state.selection, true);
 } catch (error) {
     loading.textContent = '仿真酒馆载入失败 · ' + error.message;
